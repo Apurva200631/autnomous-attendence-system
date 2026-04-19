@@ -1,0 +1,5 @@
+{
+  "name": "MIT Vishwaprayag Autonomous Attendance",
+  "description": "Autonomous attendance system for MIT Vishwaprayag University with face recognition and proxy detection.",
+  "requestFramePermissions": ["camera"]
+}

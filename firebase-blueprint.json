@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "User profiles for students, teachers, and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "rollNo": { "type": "string", "description": "Student roll number or employee ID." },
+        "email": { "type": "string", "format": "email" },
+        "parentEmail": { "type": "string", "format": "email", "description": "Email for parent notifications." },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "school": { "type": "string", "enum": ["computing", "business", "pharmacy", "design"] },
+        "batch": { "type": "string", "description": "Batch name (e.g., Batch A, 2024-28)." },
+        "fullName": { "type": "string" },
+        "isPasswordChanged": { "type": "boolean" },
+        "bannedUntil": { "type": "string", "format": "date-time" },
+        "faceDescriptor": { "type": "array", "items": { "type": "number" }, "description": "Face recognition data." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "attendance": {
+      "title": "Attendance Record",
+      "description": "Daily attendance records for students.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "rollNo": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "checkOutTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["present", "late", "proxy_attempt", "early_leave"] },
+        "school": { "type": "string" },
+        "batch": { "type": "string" }
+      },
+      "required": ["studentId", "date", "status"]
+    },
+    "timetable": {
+      "title": "Timetable",
+      "description": "Class schedules and time limits.",
+      "type": "object",
+      "properties": {
+        "batch": { "type": "string" },
+        "subject": { "type": "string" },
+        "startTime": { "type": "string", "description": "HH:mm" },
+        "endTime": { "type": "string", "description": "HH:mm" },
+        "lateLimit": { "type": "number", "description": "Minutes allowed after start time." },
+        "dayOfWeek": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] }
+      },
+      "required": ["batch", "subject", "startTime", "endTime", "dayOfWeek"]
+    },
+    "notifications": {
+      "title": "Notification",
+      "description": "In-app notifications for users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "warning", "error", "success"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["userId", "title", "message", "type", "timestamp", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profile documents."
+    },
+    "/attendance/{recordId}": {
+      "schema": "attendance",
+      "description": "Attendance records."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "notifications",
+      "description": "In-app notifications."
+    },
+    "/timetable/{slotId}": {
+      "schema": "timetable",
+      "description": "Class schedule slots."
+    }
+  }
+}
